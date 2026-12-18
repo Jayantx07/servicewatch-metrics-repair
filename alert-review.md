@@ -1,2 +1,2 @@
-1. Baseline and incident error percentages (use failed / requests * 100): TODO
-2. Alert proposal: error-percent threshold, sustained duration, severity, one owning on-call role; explain why not every one-off error: TODO
+1. Baseline and incident error percentages (use failed / requests * 100): baseline = 1% (1/100*100), incident-1 = 20% (20/100*100), incident-2 = 22% (22/100*100), incident-3 = 21% (21/100*100); sustained anomaly is 20%–22% across three consecutive 1-minute windows (vs 1% baseline).
+2. Alert proposal: error-percent threshold, sustained duration, severity, one owning on-call role; explain why not every one-off error: Trigger when error rate > 5% for 3 minutes sustained, severity: critical, owner: ServiceWatch Primary On-Call SRE; one-off errors or 1% baseline noise are transient blips that self-recover, so requiring a sustained 3-minute breach prevents alert fatigue and pages only on ongoing degradation.
